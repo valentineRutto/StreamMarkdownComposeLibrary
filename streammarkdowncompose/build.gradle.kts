@@ -2,6 +2,8 @@ plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.maven.publish)
+    signing
+
 }
 
 group = "io.github.valentinerutto"
@@ -43,6 +45,10 @@ mavenPublishing {
     }
 }
 
+signing {
+    useGpgCmd()
+}
+
 android {
     namespace = "com.valentinerutto.streammarkdowncompose"
     compileSdk {
@@ -75,6 +81,7 @@ android {
 }
 
 dependencies {
+
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
