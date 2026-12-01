@@ -29,12 +29,10 @@ jobs:
           SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
           SIGNING_KEY_ID: ${{ secrets.SIGNING_KEY_ID }}
         run: |
-          if [ -z "$SIGNING_KEY" ]; then
-            echo "Error: SIGNING_KEY secret is empty!"
-            exit 1
-          fi
+          CLEAN_KEY_ID=$(printf '%s' "$SIGNING_KEY_ID" | tr -d '[:space:]')
+          CLEAN_PASSWORD=$(printf '%s' "$SIGNING_PASSWORD" | tr -d '\r\n')
           printf '%s\n' "$SIGNING_KEY" | gpg --batch --import
-          printf '%s' "$SIGNING_PASSWORD" | gpg --batch --yes --passphrase-fd 0 --pinentry-mode loopback --clearsign -u "$SIGNING_KEY_ID" <<< "test" > /dev/null
+          printf '%s' "$CLEAN_PASSWORD" | gpg --batch --yes --passphrase-fd 0 --pinentry-mode loopback --clearsign -u "$CLEAN_KEY_ID" <<< "test" > /dev/null
 
       - name: Publish to Maven Central
         env:
