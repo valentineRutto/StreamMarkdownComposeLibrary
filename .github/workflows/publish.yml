@@ -1,0 +1,38 @@
+name: Publish to Maven Central
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Import GPG private key
+        run: |
+          echo "${{ secrets.SIGNING_KEY }}" | gpg --batch --import
+          echo "${{ secrets.SIGNING_PASSWORD }}" | gpg --batch --yes --passphrase-fd 0 --pinentry-mode loopback --clearsign -u ${{ secrets.SIGNING_KEY_ID }} <<< "test" > /dev/null
+
+      - name: Publish to Maven Central
+        env:
+          ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          ORG_GRADLE_PROJECT_signingGnupgExecutable: gpg
+          ORG_GRADLE_PROJECT_signingGnupgKeyName: ${{ secrets.SIGNING_KEY_ID }}
+          ORG_GRADLE_PROJECT_signingGnupgPassphrase: ${{ secrets.SIGNING_PASSWORD }}
+        run: ./gradlew publishToMavenCentral --no-daemon --stacktrace
