@@ -24,9 +24,17 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Import GPG private key
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+          SIGNING_KEY_ID: ${{ secrets.SIGNING_KEY_ID }}
         run: |
-          echo "${{ secrets.SIGNING_KEY }}" | gpg --batch --import
-          echo "${{ secrets.SIGNING_PASSWORD }}" | gpg --batch --yes --passphrase-fd 0 --pinentry-mode loopback --clearsign -u ${{ secrets.SIGNING_KEY_ID }} <<< "test" > /dev/null
+          if [ -z "$SIGNING_KEY" ]; then
+            echo "Error: SIGNING_KEY secret is empty!"
+            exit 1
+          fi
+          printf '%s\n' "$SIGNING_KEY" | gpg --batch --import
+          printf '%s' "$SIGNING_PASSWORD" | gpg --batch --yes --passphrase-fd 0 --pinentry-mode loopback --clearsign -u "$SIGNING_KEY_ID" <<< "test" > /dev/null
 
       - name: Publish to Maven Central
         env:
