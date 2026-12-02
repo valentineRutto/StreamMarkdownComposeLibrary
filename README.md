@@ -1,5 +1,7 @@
 # StreamMarkdownCompose
 
+[Maven Central](https://central.sonatype.com/artifact/io.github.valentinerutto/streammarkdowncompose) · [GitHub](https://github.com/valentineRutto/StreamMarkdownComposeLibrary)
+
 A lightweight, streaming Markdown renderer for Jetpack Compose and native Android applications.
 
 StreamMarkdownCompose turns incremental text—such as AI-generated responses—into structured, styled Compose UI. It supports Markdown blocks, inline formatting, tables, task lists, fenced code blocks, syntax highlighting, and a configurable theme.
