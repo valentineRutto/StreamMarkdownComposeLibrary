@@ -240,16 +240,16 @@ For streamed Markdown, the consuming application should include Coroutines and e
 
 ## Installation
 
-Until the Maven Central release is available, use the library as a local Gradle module:
-
-```kotlin
-implementation(project(":streammarkdowncompose"))
-```
-
-After publication, add the Maven Central artifact:
+Add the library dependency from [Maven Central](https://central.sonatype.com/artifact/io.github.valentinerutto/streammarkdowncompose):
 
 ```kotlin
 implementation("io.github.valentinerutto:streammarkdowncompose:1.0.0")
+```
+
+For local development, use the library module directly:
+
+```kotlin
+implementation(project(":streammarkdowncompose"))
 ```
 
 ## License
