@@ -4,6 +4,41 @@ A lightweight, streaming Markdown renderer for Jetpack Compose and native Androi
 
 StreamMarkdownCompose turns incremental text—such as AI-generated responses—into structured, styled Compose UI. It supports Markdown blocks, inline formatting, tables, task lists, fenced code blocks, syntax highlighting, and a configurable theme.
 
+## Demo
+
+| Without StreamMarkdownCompose | With StreamMarkdownCompose |
+| --- | --- |
+| <img src="assets/Streammarkdownnotrendered.gif" alt="Markdown not rendered" width="300"> | <img src="assets/streamrendered.gif" alt="Markdown rendered with StreamMarkdownCompose" width="300"> |
+
+
+## Installation
+
+Add the library dependency from [Maven Central](https://central.sonatype.com/artifact/io.github.valentinerutto/streammarkdowncompose):
+
+```kotlin
+implementation("io.github.valentinerutto:streammarkdowncompose:1.0.0")
+```
+
+For local development, use the library module directly:
+
+```kotlin
+implementation(project(":streammarkdowncompose"))
+```
+
+## Requirements
+
+- Android `minSdk 24` or higher
+- Kotlin `2.2.10` or newer
+- Jetpack Compose
+- Material 3
+- Kotlin Coroutines `1.11.0` or newer
+- Java 11 source compatibility
+
+The library uses Jetpack Compose UI, Foundation, and Material 3. The Compose implementation is built with the Compose BOM `2024.09.00`. Applications can manage their Compose dependencies through their own BOM, but should keep Compose UI and Material 3 versions compatible with each other.
+
+For streamed Markdown, the consuming application should include Coroutines and expose the response as `kotlinx.coroutines.flow.Flow<String>`.
+
+
 ## Overview
 
 StreamMarkdownCompose is built for text that arrives a chunk at a time. It maintains the complete streamed response, parses it into immutable Markdown blocks, and updates the Compose UI as new chunks arrive. The same parser and renderer can also be used for complete, stored Markdown messages.
@@ -213,7 +248,7 @@ Dangerous HTML such as scripts, styles, iframes, forms, and media elements is re
 
 Code highlighting is regex-based and is not a full language parser. A custom highlighter can be supplied through the `CodeHighlighter` interface.
 
-### Currently not supported
+### Planned for a future releases
 
 - Images
 - Setext headings
@@ -225,38 +260,6 @@ Code highlighting is regex-based and is not a full language parser. A custom hig
 - Mermaid diagrams
 - LaTeX or math expressions
 
-## Requirements
-
-- Android `minSdk 24` or higher
-- Kotlin `2.2.10` or newer
-- Jetpack Compose
-- Material 3
-- Kotlin Coroutines `1.11.0` or newer
-- Java 11 source compatibility
-
-The library uses Jetpack Compose UI, Foundation, and Material 3. The Compose implementation is built with the Compose BOM `2024.09.00`. Applications can manage their Compose dependencies through their own BOM, but should keep Compose UI and Material 3 versions compatible with each other.
-
-For streamed Markdown, the consuming application should include Coroutines and expose the response as `kotlinx.coroutines.flow.Flow<String>`.
-
-## Installation
-
-Add the library dependency from [Maven Central](https://central.sonatype.com/artifact/io.github.valentinerutto/streammarkdowncompose):
-
-```kotlin
-implementation("io.github.valentinerutto:streammarkdowncompose:1.0.0")
-```
-
-For local development, use the library module directly:
-
-```kotlin
-implementation(project(":streammarkdowncompose"))
-```
-
-## Demo
-
-| Without StreamMarkdownCompose | With StreamMarkdownCompose |
-| --- | --- |
-| <img src="assets/Streammarkdownnotrendered.gif" alt="Markdown not rendered" width="300"> | <img src="assets/streamrendered.gif" alt="Markdown rendered with StreamMarkdownCompose" width="300"> |
 
 ## License
 Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) for details.
