@@ -252,5 +252,11 @@ For local development, use the library module directly:
 implementation(project(":streammarkdowncompose"))
 ```
 
+## Demo
+
+| Without StreamMarkdownCompose | With StreamMarkdownCompose |
+| --- | --- |
+| <img src="assets/Streammarkdownnotrendered.gif" alt="Markdown not rendered" width="300"> | <img src="assets/streamrendered.gif" alt="Markdown rendered with StreamMarkdownCompose" width="300"> |
+
 ## License
 Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) for details.
