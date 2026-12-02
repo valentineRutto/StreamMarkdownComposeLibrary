@@ -2,6 +2,8 @@
 .gradle
 **/.gradle/
 /local.properties
+/.idea/
+/.vscode/
 /.idea/caches
 /.idea/libraries
 /.idea/modules.xml
