@@ -1,6 +1,7 @@
 # StreamMarkdownCompose
 
-[Maven Central](https://central.sonatype.com/artifact/io.github.valentinerutto/streammarkdowncompose) · [GitHub](https://github.com/valentineRutto/StreamMarkdownComposeLibrary)
+[![Maven Central](https://img.shields.io/maven-central/v/io.github.valentinerutto/streammarkdowncompose?logo=apachemaven&label=Maven%20Central)](https://central.sonatype.com/artifact/io.github.valentinerutto/streammarkdowncompose)
+[![GitHub stars](https://img.shields.io/github/stars/valentineRutto/StreamMarkdownComposeLibrary?style=social)](https://github.com/valentineRutto/StreamMarkdownComposeLibrary)
 
 A lightweight, streaming Markdown renderer for Jetpack Compose and native Android applications.
 
